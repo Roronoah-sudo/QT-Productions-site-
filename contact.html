@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact & Book | QT Productions LLC</title>
+<meta name="description" content="Request a quote for DJ entertainment, photo booth, 360 video booth, or event lighting in [CITY, STATE]. Tell us your date and details and we'll get back to you within 1–2 business days.">
+<link rel="canonical" href="https://www.qtproductionsllc.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact & Book | QT Productions LLC">
+<meta property="og:description" content="Request a quote for DJ, photo booth, 360 video booth, or lighting services.">
+<meta property="og:url" content="https://www.qtproductionsllc.com/contact.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "QT Productions LLC",
+  "telephone": "[PHONE]",
+  "email": "[EMAIL]",
+  "areaServed": "[CITY, STATE]",
+  "url": "https://www.qtproductionsllc.com/contact.html"
+}
+</script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="mark">QT PRODUCTIONS</a>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <ul class="links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dj-entertainment.html">DJ</a></li>
+    <li><a href="photo-booth.html">Photo Booth</a></li>
+    <li><a href="360-video-booth.html">360 Video</a></li>
+    <li><a href="event-lighting.html">Lighting</a></li>
+    <li><a href="contact.html" aria-current="page">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="cta">Book Now</a>
+</nav>
+
+<section class="section" style="padding-top:150px;">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="breadcrumbs" style="justify-content:center;display:flex;"><a href="index.html">Home</a>&nbsp;/&nbsp;Contact</div>
+      <div class="eyebrow" style="justify-content:center;display:flex;">GET IN TOUCH</div>
+      <h1 style="font-size:clamp(32px,6vw,52px);margin-bottom:16px;">Let's book your event</h1>
+      <p>Tell us your date, venue, and which services you're interested in. We'll follow up within 1–2 business days.</p>
+    </div>
+
+    <div class="contact-info">
+      <div>
+        <div class="label">Email</div>
+        <div class="value"><a href="mailto:[EMAIL]">[EMAIL]</a></div>
+      </div>
+      <div>
+        <div class="label">Phone</div>
+        <div class="value"><a href="tel:[PHONE]">[PHONE]</a></div>
+      </div>
+      <div>
+        <div class="label">Service Area</div>
+        <div class="value">[CITY, STATE]</div>
+      </div>
+    </div>
+
+    <div class="form-wrap">
+      <!--
+        FORM SETUP: this form posts to Formspree (https://formspree.io), a free
+        service that emails you every submission — no backend required.
+        1. Create a free account at formspree.io and add a new form.
+        2. Copy your form endpoint (looks like https://formspree.io/f/xxxxxxxx).
+        3. Replace YOUR_FORM_ID below with your real endpoint ID.
+        Until that's done, this form will show an error on submit — everything
+        else (validation, service pre-select, styling) is fully wired.
+      -->
+      <form id="booking-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="hidden" name="_subject" value="New booking request — QT Productions website">
+
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="event_date">Event date</label>
+            <input type="date" id="event_date" name="event_date">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="service">Service interested in</label>
+            <select id="service" name="service">
+              <option value="">Select a service</option>
+              <option value="dj-entertainment">DJ Entertainment</option>
+              <option value="photo-booth">Photo Booth</option>
+              <option value="360-video-booth">360 Video Booth</option>
+              <option value="event-lighting">Event Lighting</option>
+              <option value="multiple">Multiple Services</option>
+              <option value="not-sure">Not Sure Yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="venue">Venue / location</label>
+            <input type="text" id="venue" name="venue" placeholder="Venue name or city">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Event details</label>
+          <textarea id="message" name="message" placeholder="Tell us about your event — guest count, timing, vibe, anything that helps us plan." required></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="width:100%;justify-content:center;">Send Request</button>
+        <div class="form-note">We'll never share your information. By submitting, you agree to be contacted about your event.</div>
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="mark">QT PRODUCTIONS</div>
+        <p>Professional DJ entertainment, photo booths, 360 video booths, and event lighting for weddings, corporate events, and private celebrations in [CITY, STATE].</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="dj-entertainment.html">DJ Entertainment</a></li>
+          <li><a href="photo-booth.html">Photo Booth</a></li>
+          <li><a href="360-video-booth.html">360 Video Booth</a></li>
+          <li><a href="event-lighting.html">Event Lighting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="contact.html">Contact / Book</a></li>
+          <li><a href="mailto:[EMAIL]">[EMAIL]</a></li>
+          <li><a href="tel:[PHONE]">[PHONE]</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> QT Productions LLC. All rights reserved.</span>
+      <span>[CITY, STATE]</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
