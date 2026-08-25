@@ -23,7 +23,12 @@
 function initArchMedia(container){
   const items = Array.from(container.querySelectorAll('.media-item'));
   if(!items.length) return;
-  let idx = 0, timer = null;
+
+  // Respect an item already marked active in the HTML (progressive enhancement —
+  // media is visible even if this script fails to load or run).
+  let idx = items.findIndex(i => i.classList.contains('active'));
+  if(idx === -1) idx = 0;
+  let timer = null;
 
   function activate(i){
     items[idx].classList.remove('active');
@@ -32,7 +37,7 @@ function initArchMedia(container){
     items[idx].classList.add('active');
     if(items[idx].tagName === 'VIDEO'){
       items[idx].currentTime = 0;
-      items[idx].play().catch(()=>{});
+      items[idx].play().catch(() => next()); // if playback is blocked, don't get stuck
     } else {
       clearTimeout(timer);
       timer = setTimeout(next, 4200);
@@ -41,12 +46,20 @@ function initArchMedia(container){
   function next(){ activate((idx + 1) % items.length); }
 
   items.forEach(item => {
-    if(item.tagName === 'VIDEO') item.addEventListener('ended', next);
+    if(item.tagName === 'VIDEO'){
+      item.addEventListener('ended', next);
+      item.addEventListener('error', () => { if(items[idx] === item) next(); });
+    }
   });
 
-  items[0].classList.add('active');
-  if(items[0].tagName === 'VIDEO') items[0].play().catch(()=>{});
-  else timer = setTimeout(next, 4200);
+  items.forEach((item, i) => { if(i !== idx) item.classList.remove('active'); });
+  items[idx].classList.add('active');
+  if(items[idx].tagName === 'VIDEO'){
+    items[idx].currentTime = 0;
+    items[idx].play().catch(() => next());
+  } else {
+    timer = setTimeout(next, 4200);
+  }
 }
 document.querySelectorAll('.arch-media').forEach(initArchMedia);
 
